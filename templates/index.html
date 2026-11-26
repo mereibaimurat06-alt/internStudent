@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}internStudent — Мансабыңды бүгін баста{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                Студенттерге арналған мансап платформасы
+            </span>
+
+            <h1>
+                Болашақ мансабыңды
+                <span>бүгін баста!</span>
+            </h1>
+
+            <p>
+                Өз мамандығыңа сәйкес тағылымдама тап,
+                кәсіби тәжірибе жина және үздік
+                жұмыс берушілермен байланыс орнат.
+            </p>
+
+            <form class="search-box"
+                  action="{{ url_for('product') }}"
+                  method="GET">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Мамандық немесе компания">
+
+                <button class="btn btn-primary">
+                    Іздеу
+                </button>
+
+            </form>
+
+            <div class="hero-buttons">
+                <a class="btn btn-primary"
+                   href="{{ url_for('product') }}">
+                    Тағылымдама табу
+                </a>
+
+                <a class="btn btn-outline"
+                   href="{{ url_for('register') }}">
+                    Аккаунт ашу
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="career-card">
+                <span class="tag">CAREER START</span>
+                <h2>Сенің алғашқы мүмкіндігің</h2>
+                <p>Білім. Тәжірибе. Мансап.</p>
+
+                <div class="career-item">💻 IT және бағдарламалау</div>
+                <div class="career-item">📊 Бизнес және аналитика</div>
+                <div class="career-item">🎨 Дизайн және маркетинг</div>
+                <div class="career-item">🚀 Кәсіби даму</div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container stats-grid">
+
+        <div class="stat-card">
+            <h2>{{ stats.internships }}</h2>
+            <p>Тағылымдамалар</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ stats.students }}</h2>
+            <p>Тіркелген студенттер</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ stats.applications }}</h2>
+            <p>Жіберілген өтінімдер</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="tag">Жаңа мүмкіндіктер</span>
+                <h2>Соңғы тағылымдамалар</h2>
+                <p>Мамандығыңа сәйкес тәжірибе орнын таңда.</p>
+            </div>
+
+            <a href="{{ url_for('product') }}"
+               class="btn btn-outline">
+                Барлығын көру →
+            </a>
+        </div>
+
+        <div class="cards-grid">
+
+            {% for item in internships %}
+
+            <article class="internship-card">
+
+                <div class="company-icon">
+                    {{ item.company[0] }}
+                </div>
+
+                <span class="tag">{{ item.category }}</span>
+
+                <h3>{{ item.title }}</h3>
+
+                <p>{{ item.company }}</p>
+
+                <div class="card-meta">
+                    <span>📍 {{ item.city }}</span>
+                    <span>{{ item.work_format }}</span>
+                </div>
+
+                <p>{{ item.description }}</p>
+
+                <div class="card-bottom">
+
+                    <strong>
+                        {{ item.salary or 'Келісім бойынша' }}
+                    </strong>
+
+                    <a class="btn btn-primary"
+                       href="{{ url_for('product', search=item.title) }}">
+                        Толығырақ
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% else %}
+                <p>Әзірге тағылымдамалар жоқ.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section benefits-section">
+    <div class="container">
+
+        <h2 class="center">Неліктен internStudent?</h2>
+
+        <div class="cards-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Оңай іздеу</h3>
+                <p>
+                    Қала, мамандық және жұмыс форматы
+                    бойынша тағылымдамаларды ізде.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Жылдам өтінім</h3>
+                <p>
+                    Бір платформа арқылы өзіңе ұнаған
+                    тағылымдамаға өтінім жібер.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Кәсіби даму</h3>
+                <p>
+                    Тәжірибе жинап, болашақ мансабыңның
+                    алғашқы қадамын жаса.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta">
+
+        <h2>Алғашқы мансаптық қадамыңды жаса!</h2>
+
+        <p>
+            internStudent платформасына тіркеліп,
+            жаңа мүмкіндіктерді аш.
+        </p>
+
+        <a class="btn btn-white"
+           href="{{ url_for('register') }}">
+            Тегін тіркелу
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

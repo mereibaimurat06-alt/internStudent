@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Тағылымдамалар — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="tag">Мансаптық мүмкіндіктер</span>
+        <h1>Өзіңе лайық тағылымдаманы тап</h1>
+        <p>Мамандығың бойынша кәсіби тәжірибе жина.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <form method="GET" class="filter-box">
+
+            <input type="text"
+                   name="search"
+                   value="{{ request.args.get('search', '') }}"
+                   placeholder="Мамандық немесе компания">
+
+            <select name="city">
+                <option value="">Барлық қалалар</option>
+                {% for city in ['Астана', 'Алматы', 'Шымкент', 'Қарағанды'] %}
+                <option value="{{ city }}"
+                    {% if request.args.get('city') == city %}selected{% endif %}>
+                    {{ city }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="category">
+                <option value="">Барлық мамандықтар</option>
+                {% for category in ['IT', 'Маркетинг', 'Дизайн', 'Аналитика', 'HR', 'Қаржы', 'Басқа'] %}
+                <option value="{{ category }}"
+                    {% if request.args.get('category') == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <select name="work_format">
+                <option value="">Жұмыс форматы</option>
+                {% for format in ['Офлайн', 'Қашықтан', 'Гибрид'] %}
+                <option value="{{ format }}"
+                    {% if request.args.get('work_format') == format %}selected{% endif %}>
+                    {{ format }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button class="btn btn-primary">Іздеу</button>
+
+            <a href="{{ url_for('product') }}"
+               class="btn btn-outline">
+                Тазалау
+            </a>
+
+        </form>
+
+        <div class="section-heading">
+            <h2>Қолжетімді тағылымдамалар</h2>
+            <span>{{ internships|length }} нәтиже</span>
+        </div>
+
+        <div class="cards-grid">
+
+            {% for item in internships %}
+
+            <article class="internship-card">
+
+                <div class="company-icon">
+                    {{ item.company[0] }}
+                </div>
+
+                <span class="tag">{{ item.category }}</span>
+
+                <h3>{{ item.title }}</h3>
+
+                <p>{{ item.company }}</p>
+
+                <div class="card-meta">
+                    <span>📍 {{ item.city }}</span>
+                    <span>{{ item.work_format }}</span>
+                </div>
+
+                <p>{{ item.description }}</p>
+
+                <h4>Талаптар:</h4>
+
+                <p>{{ item.requirements or 'Көрсетілмеген' }}</p>
+
+                <div class="card-bottom">
+
+                    <strong>
+                        {{ item.salary or 'Келісім бойынша' }}
+                    </strong>
+
+                    {% if session.get('role') == 'student' %}
+
+                    <form method="POST"
+                          action="{{ url_for('apply', internship_id=item.id) }}">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button class="btn btn-primary">
+                            Өтінім беру
+                        </button>
+
+                    </form>
+
+                    {% elif not session.get('user_id') %}
+
+                    <a href="{{ url_for('login') }}"
+                       class="btn btn-primary">
+                        Өтінім беру
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-state">
+                <h3>Тағылымдама табылмады</h3>
+                <p>Іздеу параметрлерін өзгертіп көріңіз.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

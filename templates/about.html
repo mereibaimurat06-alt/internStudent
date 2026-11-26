@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Біз туралы — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="tag">Біздің тарихымыз</span>
+        <h1>internStudent туралы</h1>
+        <p>Білімнен кәсіби мансапқа дейінгі алғашқы қадам.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="panel">
+
+            <h2>Біздің миссиямыз</h2>
+
+            <p>
+                Қазақстандағы студенттерге кәсіби тәжірибе
+                жинауға мүмкіндік беру және жұмыс
+                берушілермен тікелей байланыс орнату.
+            </p>
+
+            <h2>Жобаның шешімі</h2>
+
+            <p>{{ project.problem_solution }}</p>
+
+            <h2>Мақсатты аудитория</h2>
+
+            <p>{{ project.target_audience }}</p>
+
+        </div>
+
+        <div class="cards-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Студенттер үшін</h3>
+                <p>
+                    Мамандығына сәйкес тағылымдама табу,
+                    өтінім жіберу және тәжірибе жинау.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏢</div>
+                <h3>Компаниялар үшін</h3>
+                <p>
+                    Жас мамандарды іздеу және
+                    тағылымдама орындарын жариялау.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Университеттер үшін</h3>
+                <p>
+                    Студенттердің кәсіби дамуына
+                    және практикадан өтуіне қолдау көрсету.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="container cta">
+        <h2>Болашақ мансабың өз қолыңда!</h2>
+        <p>internStudent платформасының бір бөлігі бол.</p>
+
+        <a href="{{ url_for('register') }}"
+           class="btn btn-white">
+            Қазір тіркелу
+        </a>
+    </div>
+</section>
+
+{% endblock %}

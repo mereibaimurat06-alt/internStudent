@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Тіркелу — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <span class="tag">internStudent</span>
+
+        <h1>Аккаунт ашу</h1>
+
+        <p>Мансаптық мүмкіндіктер әлеміне қосылыңыз.</p>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Аты-жөніңіз</label>
+
+            <input type="text"
+                   name="full_name"
+                   maxlength="150"
+                   placeholder="Аты-жөніңізді енгізіңіз"
+                   required>
+
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   maxlength="150"
+                   placeholder="example@mail.kz"
+                   required>
+
+            <label>Құпиясөз</label>
+
+            <input type="password"
+                   name="password"
+                   minlength="8"
+                   placeholder="Кемінде 8 таңба"
+                   required>
+
+            <label>Аккаунт түрі</label>
+
+            <select name="role" required>
+                <option value="student">Студент</option>
+                <option value="employer">Жұмыс беруші</option>
+            </select>
+
+            <button class="btn btn-primary btn-block"
+                    type="submit">
+                Тіркелу
+            </button>
+
+        </form>
+
+        <p class="center">
+            Аккаунтыңыз бар ма?
+            <a href="{{ url_for('login') }}">Кіру</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

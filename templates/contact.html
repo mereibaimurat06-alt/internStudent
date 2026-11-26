@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Байланыс — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Бізбен байланысыңыз</h1>
+        <p>Сұрақтарыңыз бен ұсыныстарыңызды күтеміз.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container contact-grid">
+
+        <div class="panel">
+
+            <h2>Байланыс ақпараты</h2>
+
+            <div class="contact-item">
+                <h3>📍 Орналасқан жеріміз</h3>
+                <p>Қазақстан, Астана қаласы</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>💻 Жоба атауы</h3>
+                <p>internStudent</p>
+            </div>
+
+            <div class="contact-item">
+                <h3>🎓 Жоба бағыты</h3>
+                <p>Студенттердің кәсіби дамуы</p>
+            </div>
+
+            {% if github_url %}
+
+            <div class="contact-item">
+                <h3>GitHub репозиторийі</h3>
+
+                <a href="{{ github_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Жобаның бастапқы коды
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Хабарлама жіберу</h2>
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <label>Аты-жөніңіз</label>
+
+                <input name="full_name"
+                       maxlength="150"
+                       required>
+
+                <label>Email</label>
+
+                <input type="email"
+                       name="email"
+                       maxlength="150"
+                       required>
+
+                <label>Хабарламаңыз</label>
+
+                <textarea name="message"
+                          rows="6"
+                          required></textarea>
+
+                <button class="btn btn-primary btn-block">
+                    Жіберу
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

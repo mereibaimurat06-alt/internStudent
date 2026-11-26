@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Кіру — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <span class="tag">internStudent</span>
+
+        <h1>Қош келдіңіз!</h1>
+
+        <p>Жеке кабинетіңізге кіріңіз.</p>
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="example@mail.kz"
+                   required>
+
+            <label>Құпиясөз</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Құпиясөзді енгізіңіз"
+                   required>
+
+            <button class="btn btn-primary btn-block"
+                    type="submit">
+                Жүйеге кіру
+            </button>
+
+        </form>
+
+        <p class="center">
+            Аккаунтыңыз жоқ па?
+            <a href="{{ url_for('register') }}">
+                Тіркелу
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

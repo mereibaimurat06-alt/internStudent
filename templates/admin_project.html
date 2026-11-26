@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Admin панелі — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="tag">ADMIN DASHBOARD</span>
+        <h1>Жобаны басқару панелі</h1>
+        <p>Жоба паспорты, нарық талдауы және MVP қорытындысы.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h2>{{ project.tam }}</h2>
+                <p>TAM — жалпы нарық</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ project.sam }}</h2>
+                <p>SAM — қолжетімді нарық</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ project.som }}</h2>
+                <p>SOM — мақсатты нарық үлесі</p>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>1. Жоба паспорты</h2>
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <label>Жоба атауы</label>
+
+                <input name="project_name"
+                       value="{{ project.project_name }}"
+                       maxlength="200"
+                       required>
+
+                <label>Жоба ұраны</label>
+
+                <input name="slogan"
+                       value="{{ project.slogan or '' }}">
+
+                <label>Мәселе және ұсынылатын шешім</label>
+
+                <textarea name="problem_solution"
+                          rows="5">{{ project.problem_solution or '' }}</textarea>
+
+                <label>Мақсатты аудитория</label>
+
+                <textarea name="target_audience"
+                          rows="4">{{ project.target_audience or '' }}</textarea>
+
+                <h2>2. Нарықты талдау</h2>
+
+                <label>Нарық сипаттамасы және сұраныс</label>
+
+                <textarea name="market_analysis"
+                          rows="7">{{ project.market_analysis or '' }}</textarea>
+
+                <label>Бәсекелестерді салыстыру</label>
+
+                <textarea name="competitors"
+                          rows="7">{{ project.competitors or '' }}</textarea>
+
+                <h2>3. TAM, SAM, SOM есептері</h2>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>TAM (адам)</label>
+                        <input type="number"
+                               name="tam"
+                               min="0"
+                               value="{{ project.tam }}"
+                               required>
+                    </div>
+
+                    <div>
+                        <label>SAM (адам)</label>
+                        <input type="number"
+                               name="sam"
+                               min="0"
+                               value="{{ project.sam }}"
+                               required>
+                    </div>
+
+                    <div>
+                        <label>SOM (адам)</label>
+                        <input type="number"
+                               name="som"
+                               min="0"
+                               value="{{ project.som }}"
+                               required>
+                    </div>
+
+                </div>
+
+                <label>Дереккөздер, есептеу тәсілі және жыл</label>
+
+                <textarea name="market_source"
+                          rows="5">{{ project.market_source or '' }}</textarea>
+
+                <h2>4. MVP қорытындысы</h2>
+
+                <label>Build / Pivot / Stop шешімі</label>
+
+                <textarea name="mvp_conclusion"
+                          rows="6">{{ project.mvp_conclusion or '' }}</textarea>
+
+                <button class="btn btn-primary">
+                    Өзгерістерді сақтау
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>5. Сауалнама нәтижелері</h2>
+
+            <p>Қатысушылар саны: {{ surveys|length }}</p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Аты-жөні</th>
+                            <th>Университет</th>
+                            <th>Мамандық</th>
+                            <th>Тәжірибе</th>
+                            <th>Қиындық</th>
+                            <th>Ұсыныс</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in surveys %}
+
+                        <tr>
+                            <td>{{ item.full_name }}</td>
+                            <td>{{ item.university }}</td>
+                            <td>{{ item.specialty }}</td>
+                            <td>{{ item.experience }}</td>
+                            <td>{{ item.difficulty }}</td>
+                            <td>{{ item.suggestion }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                Сауалнама нәтижелері әлі жоқ.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

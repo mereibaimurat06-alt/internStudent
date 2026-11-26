@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}Жұмыс беруші — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Жұмыс беруші кабинеті</h1>
+        <p>Болашақ мамандарды өз командаңызға шақырыңыз.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="panel">
+
+            <h2>Жаңа тағылымдама жариялау</h2>
+
+            <form method="POST" class="form-grid">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div>
+                    <label>Тағылымдама атауы</label>
+                    <input name="title" maxlength="200"
+                           placeholder="Python Developer Intern"
+                           required>
+                </div>
+
+                <div>
+                    <label>Компания атауы</label>
+                    <input name="company" maxlength="150" required>
+                </div>
+
+                <div>
+                    <label>Қала</label>
+                    <select name="city" required>
+                        <option>Астана</option>
+                        <option>Алматы</option>
+                        <option>Шымкент</option>
+                        <option>Қарағанды</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Мамандық бағыты</label>
+                    <select name="category" required>
+                        <option>IT</option>
+                        <option>Маркетинг</option>
+                        <option>Дизайн</option>
+                        <option>Аналитика</option>
+                        <option>HR</option>
+                        <option>Қаржы</option>
+                        <option>Басқа</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Жұмыс форматы</label>
+                    <select name="work_format" required>
+                        <option>Офлайн</option>
+                        <option>Қашықтан</option>
+                        <option>Гибрид</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Жалақы</label>
+                    <input name="salary" maxlength="100"
+                           placeholder="150 000 ₸">
+                </div>
+
+                <div class="full-width">
+                    <label>Тағылымдама сипаттамасы</label>
+                    <textarea name="description"
+                              rows="5" required></textarea>
+                </div>
+
+                <div class="full-width">
+                    <label>Студентке қойылатын талаптар</label>
+                    <textarea name="requirements"
+                              rows="4"></textarea>
+                </div>
+
+                <button class="btn btn-primary">
+                    Жариялау
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Менің тағылымдамаларым</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Атауы</th>
+                            <th>Компания</th>
+                            <th>Қала</th>
+                            <th>Жалақы</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in internships %}
+                        <tr>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.company }}</td>
+                            <td>{{ item.city }}</td>
+                            <td>{{ item.salary }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">
+                                Жарияланған тағылымдамалар жоқ.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>Студенттердің өтінімдері</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Студент</th>
+                            <th>Тағылымдама</th>
+                            <th>Мәртебесі</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in applications %}
+                        <tr>
+                            <td>{{ item.full_name }}</td>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3">Өтінімдер жоқ.</td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

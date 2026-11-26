@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Жеке кабинет — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Жеке кабинет</h1>
+        <p>Қош келдіңіз, {{ user.full_name }}!</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container dashboard-grid">
+
+        <aside class="panel profile-panel">
+
+            <div class="avatar">
+                {{ user.full_name[0] }}
+            </div>
+
+            <h2>{{ user.full_name }}</h2>
+
+            <p>{{ user.email }}</p>
+
+            <span class="tag">
+                {% if user.role == 'student' %}
+                    Студент
+                {% elif user.role == 'employer' %}
+                    Жұмыс беруші
+                {% else %}
+                    Әкімші
+                {% endif %}
+            </span>
+
+            <p>
+                Тіркелген күні:
+                {{ user.created_at.strftime('%d.%m.%Y') }}
+            </p>
+
+            <a href="{{ url_for('product') }}"
+               class="btn btn-primary btn-block">
+                Тағылымдама іздеу
+            </a>
+
+        </aside>
+
+        <div>
+
+            <div class="panel">
+
+                <h2>Менің өтінімдерім</h2>
+
+                <p>Жіберілген өтінімдер: {{ applications|length }}</p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Тағылымдама</th>
+                                <th>Компания</th>
+                                <th>Қала</th>
+                                <th>Жалақы</th>
+                                <th>Мәртебесі</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in applications %}
+
+                            <tr>
+                                <td>{{ item.title }}</td>
+                                <td>{{ item.company }}</td>
+                                <td>{{ item.city }}</td>
+                                <td>{{ item.salary or 'Келісім бойынша' }}</td>
+                                <td>
+                                    <span class="status">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    Әзірге өтінімдер жоқ.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

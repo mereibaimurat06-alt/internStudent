@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Сауалнама — internStudent{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Студенттерге арналған сауалнама</h1>
+        <p>Сіздің пікіріңіз платформаны жақсартуға көмектеседі.</p>
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="container narrow">
+
+        <div class="panel">
+
+            <h2>Тағылымдама іздеу тәжірибесі</h2>
+
+            <p>Сауалнаманы толтыру шамамен 2 минут алады.</p>
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <label>Аты-жөніңіз (міндетті емес)</label>
+
+                <input name="full_name"
+                       maxlength="150"
+                       placeholder="Аты-жөніңіз">
+
+                <label>Университетіңіз</label>
+
+                <input name="university"
+                       maxlength="200"
+                       required>
+
+                <label>Мамандығыңыз</label>
+
+                <input name="specialty"
+                       maxlength="150"
+                       required>
+
+                <label>Бұрын тағылымдамадан өттіңіз бе?</label>
+
+                <select name="experience" required>
+                    <option value="">Жауапты таңдаңыз</option>
+                    <option>Иә</option>
+                    <option>Жоқ</option>
+                    <option>Қазір іздеп жүрмін</option>
+                </select>
+
+                <label>
+                    Тағылымдама іздеуде қандай қиындықтар кездеседі?
+                </label>
+
+                <select name="difficulty" required>
+                    <option value="">Жауапты таңдаңыз</option>
+                    <option>Ақпараттың жеткіліксіздігі</option>
+                    <option>Жұмыс тәжірибесінің болмауы</option>
+                    <option>Мамандыққа сәйкес орындардың аздығы</option>
+                    <option>Жұмыс берушілердің жауап бермеуі</option>
+                    <option>Қиындық жоқ</option>
+                    <option>Басқа</option>
+                </select>
+
+                <label>
+                    Платформаға қандай функция қосқанымызды қалайсыз?
+                </label>
+
+                <textarea name="suggestion"
+                          rows="5"
+                          placeholder="Өз ұсынысыңызды жазыңыз"></textarea>
+
+                <button class="btn btn-primary btn-block">
+                    Сауалнаманы жіберу
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

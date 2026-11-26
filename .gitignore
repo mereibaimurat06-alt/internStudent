@@ -1,0 +1,12 @@
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.dump
+*.key
+*.pem
+.vscode/
+backups/
